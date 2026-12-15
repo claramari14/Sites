@@ -6,469 +6,414 @@
 <title>Sougran | Mármores, Granitos e Quartzitos em Campinas-SP e Cachoeiro-ES</title>
 <meta name="description" content="Sougran: mármores, granitos, quartzitos, quartzos, dolomíticos e materiais industrializados, nacionais e importados. Estoque à pronta entrega em Campinas-SP e Cachoeiro de Itapemirim-ES.">
 <link rel="icon" href="assets/img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  @font-face{font-family:"Archivo";src:url(assets/fonts/archivo.woff2) format("woff2");font-weight:400 700;font-stretch:100% 125%;font-display:swap}
   :root{
-    --ink:#131312; --ink-2:#1d1c1a; --stone:#f5f2ed; --paper:#fbfaf7;
-    --gold:#b89b6c; --gold-2:#d8c4a0; --muted:#6f6a62; --line:#e3ddd3;
-    --wa:#1fa855;
-    --serif:"EB Garamond", Georgia, serif;
-    --sans:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --max:1200px;
+    --tinta:#14192b; --tinta-suave:#4d566b; --polido:#ffffff; --nevoa:#eef1f5; --linha:#cbd2dd;
+    --cobalto:#1b3fd6; --cobalto-fundo:#142fa6; --aurelios:#d3e0f0;
+    --whats:#1a8a46;
+    --calha:clamp(20px,4vw,56px); --secao:clamp(80px,10vw,144px);
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.65;font-weight:300;-webkit-font-smoothing:antialiased}
-  img{display:block;max-width:100%}
-  a{color:inherit;text-decoration:none}
-  .wrap{width:min(var(--max),100% - 48px);margin-inline:auto}
-  .eyebrow{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:500}
-  h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;letter-spacing:-.01em}
-  h2{font-size:clamp(2.1rem,4.2vw,3.3rem);margin:.4em 0 .5em}
-  section{padding:clamp(72px,10vw,128px) 0}
-  .btn{display:inline-flex;align-items:center;gap:.6em;padding:.95em 1.7em;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;border:1px solid currentColor;transition:.25s}
-  .btn-solid{background:var(--gold);border-color:var(--gold);color:#fff}
-  .btn-solid:hover{background:#a3875a;border-color:#a3875a}
-  .btn-ghost{color:#fff}
-  .btn-ghost:hover{background:#fff;color:var(--ink)}
-  .btn svg{width:18px;height:18px}
+  html{scroll-behavior:smooth;scroll-padding-top:88px}
+  body{font-family:"Archivo",system-ui,sans-serif;font-size:1.0625rem;line-height:1.6;color:var(--tinta);background:var(--polido);-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit}
+  ul{list-style:none}
+  button{font:inherit;color:inherit;cursor:pointer}
+  :focus-visible{outline:3px solid var(--cobalto);outline-offset:3px}
+  .wrap{max-width:1440px;margin-inline:auto;padding-inline:var(--calha)}
+  h1,h2,h3{font-stretch:125%;font-weight:600;text-wrap:balance}
+  h1{font-size:clamp(2rem,4.3vw,4rem);line-height:1.06;letter-spacing:-.025em}
+  .titulo{font-size:clamp(1.7rem,3.1vw,2.85rem);line-height:1.12;letter-spacing:-.02em}
+  h3{font-size:1.2rem;line-height:1.3;letter-spacing:-.005em}
+  .texto{color:var(--tinta-suave);max-width:58ch;text-wrap:pretty}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 24px;border:0;background:var(--cobalto);color:#fff;font-weight:600;text-decoration:none;transition:background .2s}
+  .btn:hover{background:var(--cobalto-fundo)}
+  .btn svg{width:20px;height:20px;flex:none}
+  .link{font-weight:600;text-underline-offset:5px;text-decoration-thickness:2px;text-decoration-color:var(--cobalto)}
+  .link:hover{color:var(--cobalto)}
 
-  /* Header */
-  header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s, padding .3s;padding:22px 0}
-  header.scrolled{background:rgba(19,19,18,.94);backdrop-filter:blur(8px);padding:12px 0}
-  .nav{display:flex;align-items:center;justify-content:space-between;gap:24px}
-  .logo img{height:46px;width:auto;transition:height .3s}
-  header.scrolled .logo img{height:38px}
-  .menu{display:flex;gap:34px;list-style:none}
-  .menu a{color:#fff;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;opacity:.85;transition:.2s}
-  .menu a:hover{opacity:1;color:var(--gold-2)}
-  .nav .btn{padding:.7em 1.2em;font-size:.74rem}
-  .burger{display:none;background:none;border:0;color:#fff;cursor:pointer}
-  .burger svg{width:28px;height:28px}
+  .topo{position:sticky;top:0;z-index:50;background:var(--polido)}
+  .topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:32px;height:80px}
+  .logo img{height:50px;width:auto}
+  .menu{display:flex;align-items:center;gap:clamp(20px,2.6vw,40px)}
+  .menu a{text-decoration:none;font-weight:500;padding:8px 0}
+  .menu a:not(.btn):hover{color:var(--cobalto)}
+  .menu .btn{min-height:44px;padding:8px 20px}
+  .burger{display:none;width:48px;height:48px;border:0;background:none;margin-right:-10px}
+  .burger svg{width:28px;height:28px;margin:auto;display:block}
 
-  /* Hero */
-  .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;padding:120px 0 clamp(64px,10vh,120px);overflow:hidden}
-  .hero-bg{position:absolute;inset:0;background:url(assets/img/cozinha-ilha.webp) center 40%/cover;transform:scale(1.04);animation:zoom 18s ease-out forwards}
-  @keyframes zoom{to{transform:scale(1)}}
-  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.15) 35%,rgba(0,0,0,.72) 100%)}
-  .hero .wrap{position:relative;z-index:1}
-  .hero h1{font-size:clamp(2.6rem,6.4vw,5.4rem);max-width:15ch;margin:.25em 0 .35em}
-  .hero h1 em{color:var(--gold-2);font-style:italic}
-  .hero p{max-width:52ch;font-size:clamp(1rem,1.3vw,1.15rem);opacity:.9}
-  .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:2.2em}
-  .hero-stats{display:flex;gap:clamp(28px,5vw,64px);margin-top:clamp(40px,7vh,72px);padding-top:28px;border-top:1px solid rgba(255,255,255,.25);flex-wrap:wrap}
-  .hero-stats strong{display:block;font-family:var(--serif);font-size:2.3rem;font-weight:500;line-height:1}
-  .hero-stats span{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+  .abertura{padding:clamp(28px,4.4vh,56px) 0 clamp(28px,4vh,44px)}
+  .abertura .wrap{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:24px clamp(32px,6vw,96px);align-items:end}
+  .abertura .texto{margin-bottom:20px}
 
-  /* Pilares */
-  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:56px}
-  .pillar{background:var(--paper);padding:44px 36px}
-  .pillar .num{font-family:var(--serif);font-size:1.1rem;color:var(--gold);font-style:italic}
-  .pillar h3{font-size:1.65rem;margin:.6em 0 .5em}
-  .pillar p{color:var(--muted);font-size:.95rem}
-  .intro{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:end}
-  .intro p{color:var(--muted);font-size:1.05rem}
+  /* Cavalete de chapas */
+  .cavalete{display:flex;gap:6px;height:clamp(400px,58vh,640px);padding-inline:var(--calha);max-width:1440px;margin-inline:auto}
+  .slab{position:relative;flex:1 1 0;min-width:0;overflow:hidden;background:var(--nevoa);transition:flex-grow .7s cubic-bezier(.2,.75,.2,1)}
+  .slab.open{flex-grow:8}
+  .slab>img{position:absolute;top:0;left:50%;transform:translateX(-50%);width:max(100%,820px);max-width:none;height:100%;object-fit:cover}
+  .slab-tab{position:absolute;inset:0;width:100%;border:0;background:none}
+  .slab-tab:focus-visible{outline-offset:-6px;box-shadow:inset 0 0 0 3px #fff}
+  .slab-tab span{position:absolute;left:50%;bottom:16px;transform:translateX(-50%) rotate(180deg);writing-mode:vertical-rl;background:var(--polido);color:var(--tinta);padding:14px 7px;font-size:.95rem;font-weight:600;line-height:1.2;white-space:nowrap;transition:background .2s,color .2s}
+  .slab-tab:hover span{background:var(--cobalto);color:#fff}
+  .slab.open .slab-tab{visibility:hidden}
+  .slab-info{position:absolute;left:0;bottom:0;background:var(--polido);padding:18px 28px 4px 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 24px;white-space:nowrap;visibility:hidden;opacity:0}
+  .slab.open .slab-info{visibility:visible;opacity:1;transition:opacity .3s .4s}
+  .slab-info h2{font-size:1.5rem;line-height:1.2;letter-spacing:-.015em}
+  .slab-info a{font-weight:600;font-size:1rem;text-underline-offset:4px;text-decoration-thickness:2px;text-decoration-color:var(--cobalto);padding:6px 0}
+  .slab-info a:hover{color:var(--cobalto)}
 
-  /* Materiais */
-  #materiais{background:var(--ink);color:#fff}
-  #materiais .head{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}
-  #materiais .head p{max-width:46ch;color:#b9b3a9}
-  .tags{display:flex;flex-wrap:wrap;gap:10px;margin:36px 0 44px}
-  .tags span{border:1px solid #3a3833;padding:.5em 1.1em;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:#d6d0c5}
-  .slabs{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-  .slab{position:relative;overflow:hidden;background:#000;cursor:pointer}
-  .slab img{aspect-ratio:3/2;object-fit:cover;width:100%;transition:transform .7s ease}
-  .slab:hover img{transform:scale(1.06)}
-  .slab figcaption{display:flex;justify-content:space-between;align-items:center;padding:18px 2px 4px;background:var(--ink)}
-  .slab h3{font-size:1.55rem}
-  .slab small{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-2);opacity:0;transform:translateX(-6px);transition:.3s}
-  .slab:hover small{opacity:1;transform:none}
-  .more{text-align:center;margin-top:56px;color:#b9b3a9}
-  .more .btn{margin-top:18px;color:#fff}
-  .more .btn:hover{background:#fff;color:var(--ink)}
+  .estoque{padding:clamp(40px,5vw,72px) 0 var(--secao)}
+  .estoque .wrap{display:flex;justify-content:space-between;align-items:center;gap:28px 64px;flex-wrap:wrap}
+  .estoque p{font-size:clamp(1.15rem,1.7vw,1.45rem);line-height:1.45;max-width:46ch;text-wrap:pretty}
 
-  /* Ambientes */
-  .gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:240px;gap:14px;margin-top:48px}
-  .gallery a{overflow:hidden;position:relative}
-  .gallery img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
-  .gallery a:hover img{transform:scale(1.05)}
-  .g-tall{grid-row:span 2}
-  .g-wide{grid-column:span 2}
+  /* Ambientes: a mesma pedra em vários usos */
+  .ambientes{background:var(--nevoa);padding:var(--secao) 0}
+  .pedra{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .pedra a{display:block;overflow:hidden}
+  .pedra img{width:100%;height:100%;aspect-ratio:4/5;object-fit:cover}
+  .pedra .maior{grid-column:span 2;grid-row:span 2}
+  .pedra .fala{grid-row:span 2;padding-right:clamp(16px,2.4vw,40px);display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+  .pedra .fala .texto{margin-top:20px}
+  .segunda{display:flex;flex-wrap:wrap;gap:8px 48px;align-items:baseline;margin:clamp(56px,7vw,104px) 0 24px}
+  .sub{font-size:clamp(1.25rem,1.8vw,1.6rem);line-height:1.25;letter-spacing:-.01em}
 
-  /* Sobre */
-  #sobre{background:var(--stone)}
-  .about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,88px);align-items:center}
-  .about-img{position:relative}
-  .about-img img{aspect-ratio:4/5;object-fit:cover;width:100%}
-  .about-img .badge{position:absolute;right:-24px;bottom:40px;background:var(--ink);color:#fff;padding:26px 30px;max-width:230px}
-  .badge strong{font-family:var(--serif);font-size:3rem;line-height:1;color:var(--gold-2);font-weight:500}
-  .badge span{display:block;font-size:.82rem;margin-top:6px;opacity:.85}
-  .about p{color:#4d4943;margin-bottom:1.1em}
-  .checks{list-style:none;margin-top:28px;display:grid;gap:12px}
-  .checks li{display:flex;gap:12px;align-items:flex-start;font-weight:400}
-  .checks li::before{content:"";flex:0 0 22px;height:1px;background:var(--gold);margin-top:.8em}
+  .empresa{padding:var(--secao) 0}
+  .empresa .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px clamp(40px,7vw,112px);align-items:start}
+  .empresa .foto{position:sticky;top:104px}
+  .empresa .foto img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 84%}
+  .empresa .titulo{margin-bottom:28px}
+  .empresa .texto+.texto{margin-top:1em}
+  .razoes{margin-top:44px;border-top:1px solid var(--linha)}
+  .razoes li{padding:22px 0;border-bottom:1px solid var(--linha)}
+  .razoes p{color:var(--tinta-suave);margin-top:4px}
 
-  /* Marmomac */
-  .fair{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(40px,6vw,80px);align-items:center}
-  .fair-img img{width:100%;aspect-ratio:3/2;object-fit:cover}
-  .fair-thumbs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px}
-  .fair-thumbs img{aspect-ratio:1;object-fit:cover}
-  .timeline{border-left:1px solid var(--line);padding-left:28px;display:grid;gap:34px;margin-top:28px}
-  .timeline div{position:relative}
-  .timeline div::before{content:"";position:absolute;left:-33px;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--gold)}
-  .timeline h3{font-size:1.45rem;margin-bottom:.3em}
-  .timeline p{color:var(--muted);font-size:.95rem}
-  .timeline b{font-weight:500;color:var(--ink)}
+  .feira{padding-bottom:var(--secao)}
+  .feira .titulo{margin-bottom:32px}
+  .feira-fotos{display:grid;grid-template-columns:1.5fr .667fr .667fr;gap:12px}
+  .feira-fotos img{width:100%;height:100%;object-fit:cover}
+  .edicoes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(32px,4vw,64px);margin-top:36px}
+  .edicoes p{color:var(--tinta-suave);margin-top:6px}
+  .edicoes b{font-weight:600;color:var(--tinta)}
 
-  /* Unidades */
-  #unidades{background:var(--ink);color:#fff}
-  .units{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:48px}
-  .unit{border:1px solid #33312d;padding:40px}
-  .unit h3{font-size:2rem;margin-bottom:.2em}
-  .unit .eyebrow{margin-bottom:20px;display:block}
-  .unit address{font-style:normal;color:#c9c3b8;margin-bottom:24px}
-  .unit-links{display:flex;flex-wrap:wrap;gap:12px}
-  .unit-links a{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--gold);padding-bottom:3px;color:var(--gold-2)}
-  .hours{display:flex;gap:40px;flex-wrap:wrap;margin-top:40px;padding-top:32px;border-top:1px solid #33312d;color:#c9c3b8}
-  .hours strong{color:#fff;font-weight:500;display:block;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:4px}
+  .contato{background:var(--cobalto);color:#fff}
+  .contato :focus-visible,.rodape :focus-visible{outline-color:#fff}
+  .contato-grade{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}
+  .contato-texto{padding:var(--secao) clamp(32px,5vw,80px) var(--secao) max(var(--calha),calc((100vw - 1440px)/2 + var(--calha)))}
+  .contato-foto{position:relative;min-height:320px}
+  .contato-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .contato .intro{margin-top:20px;max-width:52ch;color:var(--aurelios)}
+  .unidades{display:grid;grid-template-columns:1fr 1fr;gap:44px clamp(32px,4vw,64px);margin-top:clamp(40px,5vw,64px)}
+  .unidades h3{font-size:1.5rem;letter-spacing:-.015em}
+  .unidades address{font-style:normal;margin:10px 0 24px;color:var(--aurelios)}
+  .contato .btn{background:#fff;color:var(--tinta);width:100%;max-width:320px}
+  .contato .btn svg{color:var(--whats)}
+  .contato .btn:hover{background:var(--aurelios)}
+  .mapa{display:inline-block;margin-top:12px;padding:6px 0;font-weight:600;text-underline-offset:5px}
+  .horario{display:flex;flex-wrap:wrap;gap:20px clamp(28px,3.5vw,56px);margin-top:clamp(40px,5vw,64px);padding-top:28px;border-top:1px solid rgba(255,255,255,.35)}
+  .horario dt{color:var(--aurelios)}
+  .horario dd{font-weight:600}
+  .horario a{text-underline-offset:4px}
 
-  /* CTA */
-  .cta{position:relative;color:#fff;text-align:center;padding:clamp(96px,14vw,160px) 0}
-  .cta::before{content:"";position:absolute;inset:0;background:url(assets/img/piscina.webp) center/cover}
-  .cta::after{content:"";position:absolute;inset:0;background:rgba(10,12,10,.62)}
-  .cta .wrap{position:relative;z-index:1}
-  .cta h2{max-width:20ch;margin-inline:auto}
-  .cta p{max-width:52ch;margin:0 auto 2em;opacity:.9}
-  .cta .hero-ctas{justify-content:center}
+  .rodape{background:var(--tinta);color:#c3cad8;padding:48px 0 104px}
+  .rodape .wrap{display:flex;flex-wrap:wrap;gap:32px 64px;justify-content:space-between;align-items:flex-end}
+  .rodape img{height:48px;width:auto;margin-bottom:20px}
+  .rodape p{max-width:48ch}
+  .rodape ul{display:flex;flex-wrap:wrap;gap:4px 28px}
+  .rodape a{text-decoration:none;display:inline-block;padding:6px 0}
+  .rodape a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+  .rodape .direitos{flex-basis:100%;max-width:none;font-size:.95rem}
 
-  footer{background:#0c0c0b;color:#8f8a81;padding:56px 0 32px;font-size:.88rem}
-  .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
-  .foot img{height:42px;width:auto;margin-bottom:16px}
-  .foot h4{color:#fff;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;margin-bottom:14px}
-  .foot ul{list-style:none;display:grid;gap:8px}
-  .foot a:hover{color:var(--gold-2)}
-  .copy{border-top:1px solid #22211f;margin-top:44px;padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.78rem}
-
-  /* WhatsApp flutuante */
-  .wa-float{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 10px 28px rgba(0,0,0,.28);transition:transform .2s}
-  .wa-float:hover{transform:scale(1.08)}
+  .wa-float{position:fixed;right:20px;bottom:20px;z-index:60;width:60px;height:60px;border:2px solid #fff;border-radius:50%;background:var(--whats);color:#fff;display:grid;place-items:center}
   .wa-float svg{width:30px;height:30px}
-  .wa-pop{position:fixed;right:22px;bottom:92px;z-index:60;background:#fff;box-shadow:0 18px 48px rgba(0,0,0,.22);width:280px;padding:20px;display:none}
-  .wa-pop.open{display:block}
-  .wa-pop p{font-size:.85rem;color:var(--muted);margin-bottom:12px}
-  .wa-pop a{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border:1px solid var(--line);margin-top:8px;font-size:.9rem;font-weight:400}
-  .wa-pop a:hover{border-color:var(--wa);color:var(--wa)}
+  .wa-pop{position:fixed;right:20px;bottom:92px;z-index:60;background:#fff;color:var(--tinta);border:1px solid var(--linha);box-shadow:0 16px 40px rgba(20,25,43,.22);width:min(300px,calc(100vw - 40px));padding:20px}
+  .wa-pop a{display:block;padding:12px 0;font-weight:600;border-top:1px solid var(--linha);text-decoration:none}
+  .wa-pop p{margin-bottom:12px}
+  .wa-pop a:hover{color:var(--cobalto)}
 
-  /* Lightbox */
-  .lb{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:100;display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
-  .lb.open{display:flex}
-  .lb img{max-height:88vh;max-width:92vw;object-fit:contain}
-  .lb p{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#fff;font-family:var(--serif);font-size:1.5rem}
+  dialog{margin:auto;border:0;background:none;max-width:94vw;max-height:94vh;color:#fff}
+  dialog::backdrop{background:rgba(14,18,32,.94)}
+  dialog img{max-height:80vh;width:auto;max-width:94vw;object-fit:contain}
+  dialog div{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-top:10px}
+  dialog p{font-weight:600;font-size:1.15rem}
+  dialog button{min-height:44px;padding:8px 18px;border:1px solid #fff;background:none;font-weight:600}
+  dialog :focus-visible{outline-color:#fff}
 
-  .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease, transform .9s ease}
-  .reveal.in{opacity:1;transform:none}
-
-  @media (max-width:960px){
-    .menu,.nav .btn{display:none}
+  @media (max-width:1000px){
     .burger{display:block}
-    .menu.open{display:flex;flex-direction:column;position:fixed;inset:0;background:var(--ink);justify-content:center;align-items:center;gap:30px;z-index:-1}
-    .menu.open a{font-size:1rem}
-    .intro,.about,.fair,.units{grid-template-columns:1fr}
-    .intro{gap:8px}
-    .pillars{grid-template-columns:1fr}
-    .slabs{grid-template-columns:1fr 1fr}
-    .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:200px}
-    .about-img .badge{right:16px}
-    .foot{grid-template-columns:1fr 1fr}
+    .menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--polido);padding:8px var(--calha) 28px;border-bottom:1px solid var(--linha)}
+    .menu.aberto{display:flex}
+    .menu a:not(.btn){display:block;padding:14px 0;font-size:1.15rem;border-bottom:1px solid var(--linha)}
+    .menu .btn{display:flex;min-height:52px;margin-top:20px}
+    .abertura .wrap{grid-template-columns:1fr}
+    .pedra{grid-template-columns:1fr 1fr;grid-auto-flow:dense}
+    .pedra .fala{grid-column:1/-1;grid-row:auto;padding:0 0 12px}
+    .empresa .wrap{grid-template-columns:1fr}
+    .empresa .foto{position:static}
+    .contato-grade{grid-template-columns:1fr}
+    .contato-texto{padding-inline:var(--calha)}
+    .contato-foto{height:60vw;max-height:440px}
   }
-  @media (max-width:560px){
-    .slabs{grid-template-columns:1fr}
-    .gallery .g-wide{grid-column:span 2}
-    .unit{padding:28px}
-    .foot{grid-template-columns:1fr}
+  @media (max-width:700px){
+    .topo .wrap{height:68px}
+    .logo img{height:38px}
+    html{scroll-padding-top:76px}
+    .cavalete{flex-direction:column;height:auto;gap:5px}
+    .slab{flex:none;height:56px;transition:height .6s cubic-bezier(.2,.75,.2,1)}
+    .slab.open{height:340px}
+    .slab>img{width:100%;height:340px;top:50%;transform:translate(-50%,-50%)}
+    .slab-tab span{left:0;bottom:50%;transform:translateY(50%);writing-mode:horizontal-tb;padding:8px 14px 8px 12px}
+    .slab-info{right:0;padding:14px 0 6px}
+    .slab-info h2{flex-basis:100%}
+    .feira-fotos{grid-template-columns:1fr 1fr}
+    .feira-fotos img:first-child{grid-column:1/-1}
+    .edicoes,.unidades{grid-template-columns:1fr}
+    .contato .btn{max-width:none}
   }
-  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
 
-<header id="top">
-  <div class="wrap nav">
-    <a href="#" class="logo" aria-label="Sougran - início"><img src="assets/img/logo-branco.png" alt="Sougran Mármores e Granitos"></a>
-    <ul class="menu" id="menu">
-      <li><a href="#empresa">Empresa</a></li>
-      <li><a href="#materiais">Materiais</a></li>
-      <li><a href="#ambientes">Ambientes</a></li>
-      <li><a href="#sobre">Sobre</a></li>
-      <li><a href="#unidades">Unidades</a></li>
-    </ul>
-    <a class="btn btn-ghost" href="#contato">Fale conosco</a>
-    <button class="burger" id="burger" aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+<header class="topo" id="top">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Sougran, início"><img src="assets/img/logo-escuro.png" alt="Sougran Mármores e Granitos" width="600" height="223"></a>
+    <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="#materiais">Materiais</a>
+      <a href="#ambientes">Ambientes</a>
+      <a href="#empresa">Empresa</a>
+      <a href="#feiras">Marmomac</a>
+      <a class="btn" href="#contato">Fale conosco</a>
+    </nav>
   </div>
 </header>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-bg" role="img" aria-label="Cozinha com ilha em quartzito"></div>
+<main>
+<section class="abertura">
   <div class="wrap">
-    <span class="eyebrow">Mármores · Granitos · Quartzitos</span>
-    <h1>Pedras naturais com <em>qualidade</em> e pontualidade</h1>
-    <p>Portfólio completo de materiais nacionais e importados, com estoque reabastecido todo dia e pronta entrega para marmorarias, arquitetos e construtoras.</p>
-    <div class="hero-ctas">
-      <a class="btn btn-solid" href="#materiais">Ver materiais</a>
-      <a class="btn btn-ghost" href="https://wa.me/5519996885272?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Sougran%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener">Solicitar orçamento</a>
-    </div>
-    <div class="hero-stats">
-      <div><strong>20+</strong><span>anos de experiência</span></div>
-      <div><strong>2</strong><span>unidades: SP e ES</span></div>
-      <div><strong>Diário</strong><span>reabastecimento do estoque</span></div>
+    <h1>Chapas de mármore, granito e quartzito à pronta entrega</h1>
+    <div>
+      <p class="texto">Materiais nacionais e importados para marmorarias, arquitetos e construtoras, com estoque reabastecido todo dia.</p>
+      <a class="btn" href="https://wa.me/5519996885272?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Sougran%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.2 0-5.4 4.4-9.8 9.8-9.8 2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2C18.1 1.3 15.2.1 12 .1 5.5.1.2 5.4.2 11.9c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.7c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.4-8.3z"/></svg>Solicitar orçamento</a>
     </div>
   </div>
 </section>
 
-<!-- EMPRESA / PILARES -->
-<section id="empresa">
-  <div class="wrap">
-    <div class="intro reveal">
-      <div>
-        <span class="eyebrow">Por que a Sougran</span>
-        <h2>Curadoria de materiais para projetos que pedem excelência</h2>
-      </div>
-      <p>Mármores, granitos, quartzitos, quartzos, dolomíticos e industrializados selecionados com rigor. Cores, texturas e padrões variados para cada projeto ser único.</p>
-    </div>
-    <div class="pillars reveal">
-      <div class="pillar">
-        <span class="num">01</span>
-        <h3>Compromisso com excelência</h3>
-        <p>Curadoria de materiais nacionais e importados, escolhidos chapa a chapa pela qualidade e beleza.</p>
-      </div>
-      <div class="pillar">
-        <span class="num">02</span>
-        <h3>Eficiência e confiabilidade</h3>
-        <p>Estoque atualizado e reabastecido diariamente, com pronta entrega e prazos cumpridos.</p>
-      </div>
-      <div class="pillar">
-        <span class="num">03</span>
-        <h3>Parceria com marmoristas</h3>
-        <p>Suporte técnico próximo e relacionamento de longo prazo com os profissionais do setor.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- MATERIAIS -->
-<section id="materiais">
-  <div class="wrap">
-    <div class="head reveal">
-      <div>
-        <span class="eyebrow">Explore nossos materiais</span>
-        <h2>Chapas em destaque</h2>
-      </div>
-      <p>Uma seleção do nosso estoque. Clique na chapa para ampliar ou fale com a gente para consultar a disponibilidade e as medidas.</p>
-    </div>
-    <div class="tags reveal">
-      <span>Mármores</span><span>Granitos</span><span>Quartzitos</span><span>Quartzos</span><span>Dolomíticos</span><span>Industrializados</span>
-    </div>
-    <div class="slabs">
-      <figure class="slab reveal" data-full="assets/img/chapa-aurelios.webp"><img src="assets/img/chapa-aurelios.webp" alt="Chapa Aurélios" loading="lazy"><figcaption><h3>Aurélios</h3><small>Ampliar</small></figcaption></figure>
-      <figure class="slab reveal" data-full="assets/img/chapa-biancatto.webp"><img src="assets/img/chapa-biancatto.webp" alt="Chapa Biancatto" loading="lazy"><figcaption><h3>Biancatto</h3><small>Ampliar</small></figcaption></figure>
-      <figure class="slab reveal" data-full="assets/img/chapa-madagascar.webp"><img src="assets/img/chapa-madagascar.webp" alt="Chapa Madagascar" loading="lazy"><figcaption><h3>Madagascar</h3><small>Ampliar</small></figcaption></figure>
-      <figure class="slab reveal" data-full="assets/img/chapa-perla-venata.webp"><img src="assets/img/chapa-perla-venata.webp" alt="Chapa Perla Venata" loading="lazy"><figcaption><h3>Perla Venata</h3><small>Ampliar</small></figcaption></figure>
-      <figure class="slab reveal" data-full="assets/img/chapa-preto-sao-gabriel.webp"><img src="assets/img/chapa-preto-sao-gabriel.webp" alt="Chapa Preto São Gabriel" loading="lazy"><figcaption><h3>Preto São Gabriel</h3><small>Ampliar</small></figcaption></figure>
-      <figure class="slab reveal" data-full="assets/img/chapa-preto-via-lactea.webp"><img src="assets/img/chapa-preto-via-lactea.webp" alt="Chapa Preto Via Láctea" loading="lazy"><figcaption><h3>Preto Via Láctea</h3><small>Ampliar</small></figcaption></figure>
-    </div>
-    <div class="more reveal">
-      <p>Não encontrou o que procura? Nosso estoque muda todos os dias.</p>
-      <a class="btn" href="https://wa.me/5519996885272?text=Ol%C3%A1%2C%20gostaria%20de%20consultar%20os%20materiais%20dispon%C3%ADveis." target="_blank" rel="noopener">Consultar estoque completo</a>
-    </div>
-  </div>
-</section>
-
-<!-- AMBIENTES -->
-<section id="ambientes">
-  <div class="wrap">
-    <div class="intro reveal">
-      <div>
-        <span class="eyebrow">Inspiração</span>
-        <h2>A pedra certa transforma o ambiente</h2>
-      </div>
-      <p>Cozinhas, banheiros, áreas de lazer e painéis: veja como nossos materiais ganham vida em projetos de arquitetura.</p>
-    </div>
-    <div class="gallery reveal">
-      <a href="assets/img/cozinha-verde.webp" class="g-tall" data-title="Cozinha"><img src="assets/img/cozinha-verde.webp" alt="Cozinha com bancada em pedra verde" loading="lazy"></a>
-      <a href="assets/img/banheiro.webp" data-title="Banheiro"><img src="assets/img/banheiro.webp" alt="Banheiro revestido em quartzito" loading="lazy"></a>
-      <a href="assets/img/painel.webp" data-title="Painel"><img src="assets/img/painel.webp" alt="Painel em pedra natural" loading="lazy"></a>
-      <a href="assets/img/chuveiro.webp" class="g-tall" data-title="Área de banho"><img src="assets/img/chuveiro.webp" alt="Área de banho em pedra verde" loading="lazy"></a>
-      <a href="assets/img/piscina-2.webp" class="g-wide" data-title="Área de lazer"><img src="assets/img/piscina-2.webp" alt="Piscina interna revestida em pedra" loading="lazy" style="object-position:center 70%"></a>
-      <a href="assets/img/bancada-verde.webp" data-title="Bancada"><img src="assets/img/bancada-verde.webp" alt="Detalhe de bancada em pedra" loading="lazy"></a>
-      <a href="assets/img/bancada-madeira.webp" class="g-wide" data-title="Bancada gourmet"><img src="assets/img/bancada-madeira.webp" alt="Bancada gourmet com banquetas" loading="lazy" style="object-position:center 65%"></a>
-      <a href="assets/img/cozinha-ilha.webp" data-title="Ilha de cozinha"><img src="assets/img/cozinha-ilha.webp" alt="Ilha de cozinha em quartzito" loading="lazy"></a>
+<section id="materiais" aria-label="Chapas em destaque">
+    <ul class="cavalete">
+      <li class="slab open">
+        <img src="assets/img/chapa-aurelios.webp" alt="Chapa Aurélios" width="1134" height="729">
+        <button class="slab-tab" type="button" aria-expanded="true" aria-controls="chapa-aurelios"><span>Aurélios</span></button>
+        <div class="slab-info" id="chapa-aurelios">
+          <h2>Aurélios</h2>
+          <a href="https://wa.me/5519996885272?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Sougran%20e%20gostaria%20de%20consultar%20a%20chapa%20Aur%C3%A9lios." target="_blank" rel="noopener">Consultar esta chapa</a>
+          <a href="assets/img/chapa-aurelios.webp" data-zoom="Aurélios">Ver inteira</a>
+        </div>
+      </li>
+      <li class="slab">
+        <img src="assets/img/chapa-madagascar.webp" alt="Chapa Madagascar" width="1134" height="729">
+        <button class="slab-tab" type="button" aria-expanded="false" aria-controls="chapa-madagascar"><span>Madagascar</span></button>
+        <div class="slab-info" id="chapa-madagascar">
+          <h2>Madagascar</h2>
+          <a href="https://wa.me/5519996885272?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Sougran%20e%20gostaria%20de%20consultar%20a%20chapa%20Madagascar." target="_blank" rel="noopener">Consultar esta chapa</a>
+          <a href="assets/img/chapa-madagascar.webp" data-zoom="Madagascar">Ver inteira</a>
+        </div>
+      </li>
+      <li class="slab">
+        <img src="assets/img/chapa-perla-venata.webp" alt="Chapa Perla Venata" width="1134" height="729">
+        <button class="slab-tab" type="button" aria-expanded="false" aria-controls="chapa-perla-venata"><span>Perla Venata</span></button>
+        <div class="slab-info" id="chapa-perla-venata">
+          <h2>Perla Venata</h2>
+          <a href="https://wa.me/5519996885272?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Sougran%20e%20gostaria%20de%20consultar%20a%20chapa%20Perla%20Venata." target="_blank" rel="noopener">Consultar esta chapa</a>
+          <a href="assets/img/chapa-perla-venata.webp" data-zoom="Perla Venata">Ver inteira</a>
+        </div>
+      </li>
+      <li class="slab">
+        <img src="assets/img/chapa-preto-via-lactea.webp" alt="Chapa Preto Via Láctea" width="1134" height="729">
+        <button class="slab-tab" type="button" aria-expanded="false" aria-controls="chapa-preto-via-lactea"><span>Preto Via Láctea</span></button>
+        <div class="slab-info" id="chapa-preto-via-lactea">
+          <h2>Preto Via Láctea</h2>
+          <a href="https://wa.me/5519996885272?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Sougran%20e%20gostaria%20de%20consultar%20a%20chapa%20Preto%20Via%20L%C3%A1ctea." target="_blank" rel="noopener">Consultar esta chapa</a>
+          <a href="assets/img/chapa-preto-via-lactea.webp" data-zoom="Preto Via Láctea">Ver inteira</a>
+        </div>
+      </li>
+      <li class="slab">
+        <img src="assets/img/chapa-biancatto.webp" alt="Chapa Biancatto" width="1134" height="729">
+        <button class="slab-tab" type="button" aria-expanded="false" aria-controls="chapa-biancatto"><span>Biancatto</span></button>
+        <div class="slab-info" id="chapa-biancatto">
+          <h2>Biancatto</h2>
+          <a href="https://wa.me/5519996885272?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Sougran%20e%20gostaria%20de%20consultar%20a%20chapa%20Biancatto." target="_blank" rel="noopener">Consultar esta chapa</a>
+          <a href="assets/img/chapa-biancatto.webp" data-zoom="Biancatto">Ver inteira</a>
+        </div>
+      </li>
+      <li class="slab">
+        <img src="assets/img/chapa-preto-sao-gabriel.webp" alt="Chapa Preto São Gabriel" width="1134" height="729">
+        <button class="slab-tab" type="button" aria-expanded="false" aria-controls="chapa-preto-sao-gabriel"><span>Preto São Gabriel</span></button>
+        <div class="slab-info" id="chapa-preto-sao-gabriel">
+          <h2>Preto São Gabriel</h2>
+          <a href="https://wa.me/5519996885272?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Sougran%20e%20gostaria%20de%20consultar%20a%20chapa%20Preto%20S%C3%A3o%20Gabriel." target="_blank" rel="noopener">Consultar esta chapa</a>
+          <a href="assets/img/chapa-preto-sao-gabriel.webp" data-zoom="Preto São Gabriel">Ver inteira</a>
+        </div>
+      </li>
+    </ul>
+  <div class="estoque">
+    <div class="wrap">
+      <p>Trabalhamos com mármores, granitos, quartzitos, quartzos, dolomíticos e industrializados. Não encontrou o que procura? Nosso estoque muda todos os dias.</p>
+      <a class="link" href="https://wa.me/5519996885272?text=Ol%C3%A1%2C%20gostaria%20de%20consultar%20os%20materiais%20dispon%C3%ADveis." target="_blank" rel="noopener">Consultar estoque completo</a>
     </div>
   </div>
 </section>
 
-<!-- SOBRE -->
-<section id="sobre">
-  <div class="wrap about">
-    <div class="about-img reveal">
-      <img src="assets/img/equipe.webp" alt="Equipe Sougran no estande da Marmomac Brazil" loading="lazy">
-      <div class="badge"><strong>20+</strong><span>anos de experiência no mercado de pedras ornamentais</span></div>
+<section class="ambientes" id="ambientes">
+  <div class="wrap">
+    <div class="pedra">
+      <div class="fala">
+        <div>
+          <h2 class="titulo">A pedra certa transforma o ambiente</h2>
+          <p class="texto">Cozinhas, banheiros, áreas de lazer e painéis: veja como nossos materiais ganham vida em projetos de arquitetura.</p>
+        </div>
+        <h3 class="sub">Pedra clara, com veios dourados</h3>
+      </div>
+      <a class="maior" href="assets/img/cozinha-ilha.webp" data-zoom="Ilha de cozinha"><img src="assets/img/cozinha-ilha.webp" alt="Ilha de cozinha em pedra clara com veios dourados" width="1200" height="1500" loading="lazy"></a>
+      <a class="" href="assets/img/painel.webp" data-zoom="Painel de cozinha"><img src="assets/img/painel.webp" alt="Painel de cozinha em pedra clara" width="1200" height="1500" loading="lazy"></a>
+      <a class="" href="assets/img/banheiro.webp" data-zoom="Banheiro"><img src="assets/img/banheiro.webp" alt="Banheiro revestido em pedra clara com veios dourados" width="1200" height="1500" loading="lazy"></a>
     </div>
-    <div class="reveal">
-      <span class="eyebrow">Quem somos</span>
-      <h2>Referência em pedras naturais e industrializadas</h2>
-      <p>A Sou Gran é referência no fornecimento de mármores, granitos, quartzitos, quartzos, dolomíticos e materiais industrializados, com um portfólio completo que reúne as melhores opções nacionais e importadas.</p>
-      <p>Sob a liderança de Ricardo, profissional com mais de 20 anos de experiência no setor e na região de São Paulo, a empresa alia conhecimento de mercado, relacionamento e eficiência no fornecimento.</p>
-      <ul class="checks">
-        <li>Unidades em Campinas-SP e Cachoeiro de Itapemirim-ES</li>
-        <li>Estoque reabastecido diariamente, com pronta entrega</li>
-        <li>Grande variedade de cores, texturas e padrões</li>
+    <h3 class="sub segunda">Pedra verde, da cozinha à piscina</h3>
+    <div class="pedra">
+      <a class="" href="assets/img/chuveiro.webp" data-zoom="Área de banho"><img src="assets/img/chuveiro.webp" alt="Área de banho revestida em pedra verde" width="1200" height="1500" loading="lazy"></a>
+      <a class="maior" href="assets/img/cozinha-verde.webp" data-zoom="Cozinha"><img src="assets/img/cozinha-verde.webp" alt="Cozinha com ilha em pedra verde" width="1200" height="1500" loading="lazy"></a>
+      <a class="" href="assets/img/piscina-2.webp" data-zoom="Piscina interna"><img src="assets/img/piscina-2.webp" alt="Piscina interna com parede em pedra verde" width="1200" height="1500" loading="lazy"></a>
+      <a class="" href="assets/img/bancada-verde.webp" data-zoom="Bancada"><img src="assets/img/bancada-verde.webp" alt="Detalhe de bancada polida em pedra verde" width="1200" height="1500" loading="lazy"></a>
+      <a class="" href="assets/img/bancada-madeira.webp" data-zoom="Bancada gourmet"><img src="assets/img/bancada-madeira.webp" alt="Bancada gourmet em pedra verde com banquetas de madeira" width="1200" height="1500" loading="lazy"></a>
+    </div>
+  </div>
+</section>
+
+<section class="empresa" id="empresa">
+  <div class="wrap">
+    <div class="foto"><img src="assets/img/equipe.webp" alt="Equipe Sougran no estande da Marmomac Brazil" width="1400" height="2100" loading="lazy"></div>
+    <div>
+      <h2 class="titulo">Referência em pedras naturais e industrializadas</h2>
+      <p class="texto">A Sougran fornece mármores, granitos, quartzitos, quartzos, dolomíticos e materiais industrializados, com um portfólio completo que reúne as melhores opções nacionais e importadas.</p>
+      <p class="texto">Sob a liderança de Ricardo, profissional com mais de 20 anos de experiência no setor e na região de São Paulo, a empresa alia conhecimento de mercado, relacionamento e eficiência no fornecimento.</p>
+      <ul class="razoes">
+        <li><h3>Curadoria chapa a chapa</h3><p>Materiais nacionais e importados, escolhidos pela qualidade e beleza.</p></li>
+        <li><h3>Pronta entrega e prazos cumpridos</h3><p>Estoque atualizado e reabastecido diariamente.</p></li>
+        <li><h3>Parceria com marmoristas</h3><p>Suporte técnico próximo e relacionamento de longo prazo com os profissionais do setor.</p></li>
       </ul>
     </div>
   </div>
 </section>
 
-<!-- MARMOMAC -->
-<section id="feiras">
-  <div class="wrap fair">
-    <div class="reveal">
-      <div class="fair-img"><img src="assets/img/marmomac-estande.webp" alt="Estande da Sougran na Marmomac Brazil com quartzito translúcido" loading="lazy"></div>
-      <div class="fair-thumbs">
-        <img src="assets/img/estande-2.webp" alt="Estande Sougran" loading="lazy">
-        <img src="assets/img/estande-3.webp" alt="Logo iluminado da Sougran" loading="lazy">
-        <img src="assets/img/chapa-madagascar.webp" alt="Material Madagascar" loading="lazy">
-      </div>
-    </div>
-    <div class="reveal">
-      <span class="eyebrow">Presença no setor</span>
-      <h2>Sougran na Marmomac Brazil</h2>
-      <div class="timeline">
-        <div>
-          <h3>1ª edição</h3>
-          <p>Estande marcado pela receptividade e pela apresentação do <b>Quartzito Cristallo com efeito translúcido</b>, que encantou os visitantes.</p>
-        </div>
-        <div>
-          <h3>2ª edição</h3>
-          <p>Destaque para os materiais <b>Madagascar, Biancatto e Aurélios</b>, com reencontros e novas conexões com profissionais de todo o Brasil.</p>
-        </div>
-        <div>
-          <h3>2027</h3>
-          <p>Preparativos em andamento para a próxima edição, com grandes expectativas de crescimento.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- UNIDADES -->
-<section id="unidades">
+<section class="feira" id="feiras">
   <div class="wrap">
-    <div class="reveal">
-      <span class="eyebrow">Onde estamos</span>
-      <h2>Duas unidades para atender você</h2>
+    <h2 class="titulo">Sougran na Marmomac Brazil</h2>
+    <div class="feira-fotos">
+      <img src="assets/img/marmomac-estande.webp" alt="Estande da Sougran na Marmomac Brazil com quartzito translúcido iluminado" width="1400" height="933" loading="lazy">
+      <img src="assets/img/estande-2.webp" alt="Estande da Sougran com painéis azuis suspensos" width="1400" height="2100" loading="lazy">
+      <img src="assets/img/estande-3.webp" alt="Logo iluminado da Sougran no alto do estande" width="1400" height="2100" loading="lazy">
     </div>
-    <div class="units">
-      <div class="unit reveal">
-        <span class="eyebrow">São Paulo</span>
-        <h3>Campinas</h3>
-        <address>R. Dr. Martinho Lopes Mesquita, 173<br>Jardim Aparecida, Campinas - SP<br>CEP 13068-601</address>
-        <div class="unit-links">
-          <a href="https://wa.me/5519996885272" target="_blank" rel="noopener">WhatsApp (19) 99688-5272</a>
-          <a href="https://www.google.com/maps/search/?api=1&query=R.+Dr.+Martinho+Lopes+Mesquita,+173,+Campinas+SP" target="_blank" rel="noopener">Ver no mapa</a>
-        </div>
-      </div>
-      <div class="unit reveal">
-        <span class="eyebrow">Espírito Santo</span>
-        <h3>Cachoeiro de Itapemirim</h3>
-        <address>Estrada de São Joaquim, S/N<br>Cachoeiro de Itapemirim - ES<br>CEP 29320-899</address>
-        <div class="unit-links">
-          <a href="https://wa.me/5528999084355" target="_blank" rel="noopener">WhatsApp (28) 99908-4355</a>
-          <a href="https://www.google.com/maps/search/?api=1&query=Estrada+de+S%C3%A3o+Joaquim,+Cachoeiro+de+Itapemirim+ES" target="_blank" rel="noopener">Ver no mapa</a>
-        </div>
-      </div>
-    </div>
-    <div class="hours reveal">
-      <div><strong>Segunda a quinta</strong>07:00 às 17:00</div>
-      <div><strong>Sexta</strong>07:00 às 16:00</div>
-      <div><strong>E-mail</strong><a href="mailto:contato@sougran.com">contato@sougran.com</a></div>
-      <div><strong>Instagram</strong><a href="https://www.instagram.com/_sougran/" target="_blank" rel="noopener">@_sougran</a></div>
+    <div class="edicoes">
+      <div><h3>1ª edição</h3><p>Estande marcado pela receptividade e pela apresentação do <b>Quartzito Cristallo com efeito translúcido</b>, que encantou os visitantes.</p></div>
+      <div><h3>2ª edição</h3><p>Destaque para os materiais <b>Madagascar, Biancatto e Aurélios</b>, com reencontros e novas conexões com profissionais de todo o Brasil.</p></div>
+      <div><h3>2027</h3><p>Preparativos em andamento para a próxima edição, com grandes expectativas de crescimento.</p></div>
     </div>
   </div>
 </section>
 
-<!-- CTA -->
-<section class="cta" id="contato">
-  <div class="wrap reveal">
-    <span class="eyebrow">Orçamento</span>
-    <h2>Vamos encontrar a pedra ideal para o seu projeto?</h2>
-    <p>Fale direto com a unidade mais próxima pelo WhatsApp. Respondemos rápido, com disponibilidade e fotos das chapas.</p>
-    <div class="hero-ctas">
-      <a class="btn btn-solid" href="https://wa.me/5519996885272?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Sougran." target="_blank" rel="noopener">Campinas - SP</a>
-      <a class="btn btn-ghost" href="https://wa.me/5528999084355?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Sougran." target="_blank" rel="noopener">Cachoeiro - ES</a>
+<section class="contato" id="contato">
+  <div class="contato-grade">
+    <div class="contato-texto">
+      <h2 class="titulo">Vamos encontrar a pedra ideal para o seu projeto?</h2>
+      <p class="intro">Fale direto com a unidade mais próxima pelo WhatsApp. Respondemos rápido, com disponibilidade e fotos das chapas.</p>
+      <div class="unidades" id="unidades">
+        <div>
+          <h3>Campinas</h3>
+          <address>R. Dr. Martinho Lopes Mesquita, 173<br>Jardim Aparecida, Campinas - SP<br>CEP 13068-601</address>
+          <a class="btn" href="https://wa.me/5519996885272?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Sougran." target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.2 0-5.4 4.4-9.8 9.8-9.8 2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2C18.1 1.3 15.2.1 12 .1 5.5.1.2 5.4.2 11.9c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.7c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.4-8.3z"/></svg>(19) 99688-5272</a><br>
+          <a class="mapa" href="https://www.google.com/maps/search/?api=1&amp;query=R.+Dr.+Martinho+Lopes+Mesquita,+173,+Campinas+SP" target="_blank" rel="noopener">Ver Campinas no mapa</a>
+        </div>
+        <div>
+          <h3>Cachoeiro de Itapemirim</h3>
+          <address>Estrada de São Joaquim, S/N<br>Cachoeiro de Itapemirim - ES<br>CEP 29320-899</address>
+          <a class="btn" href="https://wa.me/5528999084355?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Sougran." target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.2 0-5.4 4.4-9.8 9.8-9.8 2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2C18.1 1.3 15.2.1 12 .1 5.5.1.2 5.4.2 11.9c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.7c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.4-8.3z"/></svg>(28) 99908-4355</a><br>
+          <a class="mapa" href="https://www.google.com/maps/search/?api=1&amp;query=Estrada+de+S%C3%A3o+Joaquim,+Cachoeiro+de+Itapemirim+ES" target="_blank" rel="noopener">Ver Cachoeiro no mapa</a>
+        </div>
+      </div>
+      <dl class="horario">
+        <div><dt>Segunda a quinta</dt><dd>07:00 às 17:00</dd></div>
+        <div><dt>Sexta</dt><dd>07:00 às 16:00</dd></div>
+        <div><dt>E-mail</dt><dd><a href="mailto:contato@sougran.com">contato@sougran.com</a></dd></div>
+        <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/_sougran/" target="_blank" rel="noopener">@_sougran</a></dd></div>
+      </dl>
     </div>
+    <div class="contato-foto"><img src="assets/img/piscina.webp" alt="Área de piscina revestida em pedra verde" loading="lazy"></div>
   </div>
 </section>
+</main>
 
-<footer>
+<footer class="rodape">
   <div class="wrap">
-    <div class="foot">
-      <div>
-        <img src="assets/img/logo-branco.png" alt="Sougran">
-        <p>Mármores, granitos, quartzitos, quartzos, dolomíticos e materiais industrializados, nacionais e importados.</p>
-      </div>
-      <div>
-        <h4>Navegação</h4>
-        <ul><li><a href="#empresa">Empresa</a></li><li><a href="#materiais">Materiais</a></li><li><a href="#ambientes">Ambientes</a></li><li><a href="#sobre">Sobre</a></li></ul>
-      </div>
-      <div>
-        <h4>Contato</h4>
-        <ul><li><a href="tel:+5519996885272">(19) 99688-5272</a></li><li><a href="tel:+5528999084355">(28) 99908-4355</a></li><li><a href="mailto:contato@sougran.com">contato@sougran.com</a></li></ul>
-      </div>
-      <div>
-        <h4>Horários</h4>
-        <ul><li>Seg a Qui: 07h às 17h</li><li>Sex: 07h às 16h</li><li><a href="https://www.instagram.com/_sougran/" target="_blank" rel="noopener">Instagram @_sougran</a></li></ul>
-      </div>
+    <div>
+      <img src="assets/img/logo-branco.png" alt="Sougran Mármores e Granitos" width="600" height="223">
+      <p>Mármores, granitos, quartzitos, quartzos, dolomíticos e materiais industrializados, nacionais e importados.</p>
     </div>
-    <div class="copy"><span>© <span id="ano"></span> Sougran Mármores e Granitos. Todos os direitos reservados.</span><a href="#top">Voltar ao topo ↑</a></div>
+    <ul>
+      <li><a href="#materiais">Materiais</a></li><li><a href="#ambientes">Ambientes</a></li><li><a href="#empresa">Empresa</a></li><li><a href="#contato">Contato</a></li><li><a href="#top">Voltar ao topo</a></li>
+    </ul>
+    <p class="direitos">© <span id="ano">2026</span> Sougran Mármores e Granitos. Todos os direitos reservados.</p>
   </div>
 </footer>
 
-<!-- WhatsApp flutuante -->
-<div class="wa-pop" id="waPop">
-  <p>Escolha a unidade para falar no WhatsApp:</p>
-  <a href="https://wa.me/5519996885272?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Sougran." target="_blank" rel="noopener">Campinas - SP <span>→</span></a>
-  <a href="https://wa.me/5528999084355?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Sougran." target="_blank" rel="noopener">Cachoeiro - ES <span>→</span></a>
+<div class="wa-pop" id="waPop" hidden>
+  <p>Com qual unidade você quer falar?</p>
+  <a href="https://wa.me/5519996885272?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Sougran." target="_blank" rel="noopener">Campinas - SP</a>
+  <a href="https://wa.me/5528999084355?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Sougran." target="_blank" rel="noopener">Cachoeiro de Itapemirim - ES</a>
 </div>
-<button class="wa-float" id="waBtn" aria-label="Falar no WhatsApp" style="border:0;cursor:pointer">
-  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.2 0-5.4 4.4-9.8 9.8-9.8 2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2C18.1 1.3 15.2.1 12 .1 5.5.1.2 5.4.2 11.9c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.7c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.4-8.3z"/></svg>
-</button>
+<button class="wa-float" id="waBtn" type="button" aria-label="Falar no WhatsApp" aria-expanded="false" aria-controls="waPop"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.2 0-5.4 4.4-9.8 9.8-9.8 2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2C18.1 1.3 15.2.1 12 .1 5.5.1.2 5.4.2 11.9c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.7c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.4-8.3z"/></svg></button>
 
-<div class="lb" id="lb"><img alt=""><p></p></div>
+<dialog id="zoom" aria-label="Foto ampliada"><img alt=""><div><p></p><button type="button">Fechar</button></div></dialog>
 
 <script>
-  document.getElementById('ano').textContent = new Date().getFullYear();
-  const header = document.querySelector('header');
-  const onScroll = () => header.classList.toggle('scrolled', scrollY > 40);
-  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+  $('#ano').textContent = new Date().getFullYear();
 
-  const menu = document.getElementById('menu');
-  document.getElementById('burger').onclick = () => menu.classList.toggle('open');
-  menu.querySelectorAll('a').forEach(a => a.onclick = () => menu.classList.remove('open'));
+  // Menu no celular
+  const menu = $('#menu'), burger = $('#burger');
+  const abrirMenu = v => { menu.classList.toggle('aberto', v); burger.setAttribute('aria-expanded', v); };
+  burger.onclick = () => abrirMenu(!menu.classList.contains('aberto'));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => abrirMenu(false)));
 
-  const pop = document.getElementById('waPop');
-  document.getElementById('waBtn').onclick = () => pop.classList.toggle('open');
+  // Cavalete: uma chapa aberta por vez
+  const chapas = $$('.slab');
+  chapas.forEach(c => c.querySelector('.slab-tab').onclick = () => {
+    chapas.forEach(o => {
+      o.classList.toggle('open', o === c);
+      o.querySelector('.slab-tab').setAttribute('aria-expanded', o === c);
+    });
+    c.querySelector('.slab-info a').focus({preventScroll: true});
+  });
 
-  const lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), lbTxt = lb.querySelector('p');
-  const open = (src, title) => { lbImg.src = src; lbImg.alt = title; lbTxt.textContent = title; lb.classList.add('open'); };
-  document.querySelectorAll('.slab').forEach(s => s.onclick = () => open(s.dataset.full, s.querySelector('h3').textContent));
-  document.querySelectorAll('.gallery a').forEach(a => a.onclick = e => { e.preventDefault(); open(a.href, a.dataset.title); });
-  lb.onclick = () => lb.classList.remove('open');
-  addEventListener('keydown', e => { if (e.key === 'Escape') { lb.classList.remove('open'); pop.classList.remove('open'); } });
+  // WhatsApp
+  const pop = $('#waPop'), waBtn = $('#waBtn');
+  const abrirPop = v => { pop.hidden = !v; waBtn.setAttribute('aria-expanded', v); };
+  waBtn.onclick = () => abrirPop(pop.hidden);
 
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  // Foto ampliada
+  const zoom = $('#zoom');
+  $$('[data-zoom]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    const img = zoom.querySelector('img');
+    img.src = a.href; img.alt = a.dataset.zoom;
+    zoom.querySelector('p').textContent = a.dataset.zoom;
+    zoom.showModal();
+  }));
+  zoom.onclick = e => { if (e.target.tagName !== 'IMG') zoom.close(); };
+
+  addEventListener('keydown', e => { if (e.key === 'Escape') { abrirPop(false); abrirMenu(false); } });
 </script>
 </body>
 </html>
