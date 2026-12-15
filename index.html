@@ -69,6 +69,23 @@
   .estoque .wrap{display:flex;justify-content:space-between;align-items:center;gap:28px 64px;flex-wrap:wrap}
   .estoque p{font-size:clamp(1.15rem,1.7vw,1.45rem);line-height:1.45;max-width:46ch;text-wrap:pretty}
 
+  /* Rocha em 3D */
+  .origem{background:var(--tinta);color:#fff;overflow:hidden}
+  .origem :focus-visible{outline-color:#fff}
+  .origem .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:0 clamp(24px,4vw,64px);align-items:center}
+  .origem .texto{color:#c3cad8;margin-top:20px}
+  .palco{position:relative;height:clamp(440px,52vw,720px)}
+  .palco canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:grab;touch-action:pan-y;transition:opacity .8s}
+  .palco canvas:active{cursor:grabbing}
+  .palco.viva canvas{opacity:1}
+  .palco img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0}
+  .palco.parada img{opacity:1}
+  .palco.parada canvas{display:none}
+  .pedras{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+  .pedras button{min-height:44px;padding:8px 16px;border:1px solid #5d6780;background:none;font-weight:500}
+  .pedras button:hover{border-color:#fff}
+  .pedras button[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--tinta)}
+
   /* Ambientes: a mesma pedra em vários usos */
   .ambientes{background:var(--nevoa);padding:var(--secao) 0}
   .pedra{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
@@ -148,6 +165,8 @@
     .menu a:not(.btn){display:block;padding:14px 0;font-size:1.15rem;border-bottom:1px solid var(--linha)}
     .menu .btn{display:flex;min-height:52px;margin-top:20px}
     .abertura .wrap{grid-template-columns:1fr}
+    .origem .wrap{grid-template-columns:1fr;padding-top:72px;padding-bottom:40px}
+    .palco{height:min(100vw,560px)}
     .pedra{grid-template-columns:1fr 1fr;grid-auto-flow:dense}
     .pedra .fala{grid-column:1/-1;grid-row:auto;padding:0 0 12px}
     .empresa .wrap{grid-template-columns:1fr}
@@ -283,6 +302,20 @@
     <div class="wrap">
       <p>Trabalhamos com mármores, granitos, quartzitos, quartzos, dolomíticos e industrializados. Não encontrou o que procura? Nosso estoque muda todos os dias.</p>
       <a class="link" href="https://wa.me/5519996885272?text=Ol%C3%A1%2C%20gostaria%20de%20consultar%20os%20materiais%20dispon%C3%ADveis." target="_blank" rel="noopener">Consultar estoque completo</a>
+    </div>
+  </div>
+</section>
+
+<section class="origem" aria-label="Da rocha à chapa">
+  <div class="wrap">
+    <div>
+      <h2 class="titulo">O corte revela o desenho da pedra</h2>
+      <p class="texto">Por fora, rocha bruta. Por dentro, veios que não se repetem. Escolha um material e arraste a rocha para girar.</p>
+      <div class="pedras" role="group" aria-label="Material da rocha"><button type="button" data-pedra="assets/img/chapa-aurelios.webp" aria-pressed="true">Aurélios</button><button type="button" data-pedra="assets/img/chapa-madagascar.webp" aria-pressed="false">Madagascar</button><button type="button" data-pedra="assets/img/chapa-perla-venata.webp" aria-pressed="false">Perla Venata</button><button type="button" data-pedra="assets/img/chapa-preto-via-lactea.webp" aria-pressed="false">Preto Via Láctea</button><button type="button" data-pedra="assets/img/chapa-biancatto.webp" aria-pressed="false">Biancatto</button><button type="button" data-pedra="assets/img/chapa-preto-sao-gabriel.webp" aria-pressed="false">Preto São Gabriel</button></div>
+    </div>
+    <div class="palco" id="rocha">
+      <img src="assets/img/rocha.webp" alt="" width="1200" height="1000" loading="lazy">
+      <canvas role="img" aria-label="Rocha girando, bruta por fora e polida nos cortes"></canvas>
     </div>
   </div>
 </section>
@@ -445,5 +478,6 @@
 
   addEventListener('keydown', e => { if (e.key === 'Escape') { abrirPop(false); abrirMenu(false); } });
 </script>
+<script src="assets/js/rocha.js" defer></script>
 </body>
 </html>
