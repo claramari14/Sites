@@ -19,8 +19,9 @@
   const VS = COMUM + `
   in vec3 aDir; uniform mat3 uRot; uniform float uAsp; out vec3 vP; out vec3 vW;
   void main(){
-    float r = 9., pol = 9.;
-    for (int i=0;i<N;i++){ float d = dot(aDir,uPl[i].xyz); if (d>.02){ float q = uPl[i].w/d; r = min(r,q); if (i<2) pol = min(pol,q); } }
+    float pol = 9., soma = 0.;
+    for (int i=0;i<N;i++){ float d = dot(aDir,uPl[i].xyz); if (d>.02){ float q = uPl[i].w/d; if (i<2) pol = min(pol,q); else soma += exp(-30.*q); } }
+    float r = min(pol,-log(soma)/30.+.02);
     vec3 p = aDir*r;
     float livre = smoothstep(0.,.12,pol-r);
     float n = ruido(p*3.1+7.)*.6 + ruido(p*7.+3.)*.28 + ruido(p*15.)*.12;
@@ -36,31 +37,41 @@
   float caixa(vec3 r, vec3 d, float a, float b){ return smoothstep(a,b,dot(r,d)); }
   void main(){
     int k = -1;
-    for (int i=0;i<2;i++) if (dot(vP,uPl[i].xyz) > uPl[i].w-.004) k = i;
-    vec3 V = normalize(vec3(0,0,4.6)-vW), L1 = normalize(vec3(-.55,.75,.75)), L2 = normalize(vec3(.95,.1,-.25));
+    for (int i=0;i<2;i++) if (dot(vP,uPl[i].xyz) > uPl[i].w-.0015) k = i;
+    // Luz de estúdio escuro: contraluz nas bordas e um foco que acende o corte polido
+    vec3 V = normalize(vec3(0,0,4.6)-vW);
+    vec3 tras = normalize(vec3(-.45,.85,-.12)), lado = normalize(vec3(.95,.25,-.18)), foco = normalize(vec3(.56,.12,.82));
     vec3 c;
     if (k >= 0) {
       vec3 n = uPl[k].xyz, t = normalize(cross(vec3(0,1,0),n)), b = cross(n,t);
       vec3 base = foto(vec2(dot(vP,t)*.42+.5, .5-dot(vP,b)*.64));
       vec3 N = normalize(uRot*n), R = reflect(-V,N);
       float fr = .05 + .95*pow(1.-max(dot(N,V),0.),5.);
-      float luz = caixa(R,normalize(vec3(-.5,.75,.6)),.86,.93)*.9 + caixa(R,normalize(vec3(.75,.35,.6)),.95,.975)*.5 + max(R.y,0.)*.12;
-      float faixa = smoothstep(.16,.0,abs(dot(R,normalize(vec3(.8,-.35,.1)))-.12));
-      c = base*(.42 + .8*max(dot(N,L1),0.)) + luz*(fr*1.6+.06) + vec3(.85,.92,1.)*faixa*(.07+fr*.5);
+      float aceso = smoothstep(.66,.985,dot(N,foco));
+      // a luz atravessa a face em vez de acender tudo de uma vez
+      float varre = smoothstep(-.55,.35,aceso*2.1-.75-dot(vW,normalize(vec3(.8,-.6,0)))*.55);
+      float brilho = smoothstep(.10,0.,abs(dot(R,normalize(vec3(.75,-.6,.1)))-.05));
+      // foco de luz concentrado: o resto da face cai na sombra
+      vec2 q = vW.xy-vec2(.10,.26);
+      float poca = exp(-dot(q,q)*2.1);
+      c = base*(.010 + 1.25*aceso*varre*(.10+.90*poca));
+      c += vec3(.88,.93,1.)*(brilho*(.05+fr*.5)*(.25+aceso) + fr*.35*smoothstep(.5,.95,dot(R,tras)));
     } else {
       vec3 g = normalize(cross(dFdx(vP),dFdy(vP)));
-      float e = .006, h = relevo(vP);
+      float e = .005, h = relevo(vP);
       vec3 gr = vec3(relevo(vP+vec3(e,0,0))-h, relevo(vP+vec3(0,e,0))-h, relevo(vP+vec3(0,0,e))-h)/e;
-      vec3 n = normalize(g - .11*(gr-g*dot(gr,g)));
+      gr -= g*dot(gr,g);
       vec3 w = pow(abs(g),vec3(4.)); w /= w.x+w.y+w.z;
       vec3 base = foto(vP.zy*.42+.5)*w.x + foto(vP.xz*.42+.5)*w.y + foto(vP.xy*.42+.5)*w.z;
       float m = dot(base,vec3(.3,.55,.15));
-      base = mix(vec3(m),base,.55)*.62 + .035;
-      vec3 N = normalize(uRot*n);
-      float fenda = smoothstep(.22,.62,h);
-      c = base*(.10 + 1.25*max(dot(N,L1),0.))*(.45+.55*fenda);
-      c += (m*.8+.02)*vec3(.42,.55,.95)*max(dot(normalize(uRot*normalize(mix(g,n,.45))),L2),0.)*.75;
-      c += pow(max(dot(N,normalize(L1+V)),0.),40.)*.10*fenda;
+      base = mix(vec3(m),base,.5)*.5 + .06;
+      vec3 N = normalize(uRot*normalize(g - .10*gr)), G = normalize(uRot*g);
+      float fenda = smoothstep(.25,.62,h);
+      float l1 = max(dot(N,tras),0.)*smoothstep(-.1,.45,dot(G,tras));
+      float l2 = max(dot(N,lado),0.)*smoothstep(.0,.5,dot(G,lado));
+      float l3 = max(dot(N,normalize(vec3(-.8,.35,.5))),0.);
+      c = base*(vec3(1.,.98,.95)*l1*1.15 + vec3(.62,.74,1.)*l2*.75 + l3*.17 + .006)*(.35+.65*fenda);
+      c += vec3(.9,.95,1.)*(pow(max(dot(N,normalize(tras+V)),0.),28.)*.16 + pow(max(dot(N,normalize(lado+V)),0.),28.)*.10)*fenda;
     }
     cor = vec4(sqrt(clamp(c,0.,1.)),1.);
   }`;
@@ -82,10 +93,28 @@
       for (let i=0;i<f.length;i+=3) { const [a,b,c]=[f[i],f[i+1],f[i+2]], x=m(a,b), y=m(b,c), z=m(c,a); g.push(a,x,z,b,y,x,c,z,y,x,y,z); }
       f = g;
     }
+    // Encosta os vértices na linha dos cortes, para a borda polida sair limpa
+    const q = (d,i) => { const c = d[0]*PLANOS[i*4]+d[1]*PLANOS[i*4+1]+d[2]*PLANOS[i*4+2]; return c > .02 ? PLANOS[i*4+3]/c : 9; };
+    const bruta = d => { let x = 0; for (let i=2;i<PLANOS.length/4;i++) { const y = q(d,i); if (y < 9) x += Math.exp(-30*y); } return -Math.log(x)/30+.02; };
+    const presos = new Set();
+    [d => Math.min(q(d,0),q(d,1))-bruta(d), d => Math.min(q(d,0),q(d,1)) < bruta(d)+.02 ? q(d,0)-q(d,1) : NaN].forEach(campo => {
+      const val = v.map(campo), novo = new Map();
+      for (let i=0;i<f.length;i++) {
+        const a = f[i], b = f[i%3 === 2 ? i-2 : i+1];
+        if (!(val[a]*val[b] < 0)) continue;
+        const t = val[a]/(val[a]-val[b]), k = t < .5 ? a : b, dist = t < .5 ? t : 1-t;
+        if (presos.has(k) || (novo.has(k) && novo.get(k)[0] <= dist)) continue;
+        novo.set(k,[dist,u3(...[0,1,2].map(j => v[a][j]+(v[b][j]-v[a][j])*t))]);
+      }
+      novo.forEach(([,d],k) => { v[k] = d; presos.add(k); });
+    });
     return [new Float32Array(v.flat()), new Uint32Array(f)];
   }
 
-  let gl, locais, total, giro = .42, alvo = null, inclina = .16, impulso = 0, visivel = false, quadro = 0, antes = 0, arrasta = null;
+  const EIXO = -.3, FRENTE = .62;
+  // Devagar quando um corte está na luz, um pouco mais rápido na parte bruta
+  const ritmo = () => .13 + .25*Math.pow((1-Math.cos(giro-.3))/2,1.5);
+  let gl, locais, total, giro = .05, alvo = null, inclina = .16, impulso = 0, visivel = false, quadro = 0, antes = 0, arrasta = null;
 
   function textura(img){
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
@@ -122,7 +151,9 @@
     if (tela.width !== w || tela.height !== h) { tela.width = w; tela.height = h; }
     gl.viewport(0,0,w,h); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     const c = Math.cos(giro), s = Math.sin(giro), C = Math.cos(inclina), S = Math.sin(inclina);
-    gl.uniformMatrix3fv(locais.rot,false,[c,S*s,-C*s, 0,C,S, s,-S*c,C*c]);
+    // eixo inclinado na tela
+    const k = Math.cos(EIXO), q = Math.sin(EIXO), z = (x,y,w) => [k*x-q*y, q*x+k*y, w];
+    gl.uniformMatrix3fv(locais.rot,false,[...z(c,S*s,-C*s), ...z(0,C,S), ...z(s,-S*c,C*c)]);
     gl.uniform1f(locais.asp,w/h);
     gl.drawElements(gl.TRIANGLES,total,gl.UNSIGNED_INT,0);
   }
@@ -130,7 +161,7 @@
     quadro = 0;
     const dt = Math.min((t-antes)/1000,.05); antes = t;
     if (alvo !== null) { giro += (alvo-giro)*Math.min(1,4*dt); if (Math.abs(alvo-giro) < .02) alvo = null; }
-    else if (!arrasta) { giro += ((calmo.matches ? 0 : .22) + impulso)*dt; impulso *= Math.exp(-2.5*dt); }
+    else if (!arrasta) { giro += ((calmo.matches ? 0 : ritmo()) + impulso)*dt; impulso *= Math.exp(-2.5*dt); }
     desenhar(); acordar();
   }
   function acordar(){
@@ -156,7 +187,7 @@
     try { 
       textura(await carregar(b.dataset.pedra));
       // vira o corte polido para a frente
-      const frente = .3 + Math.round((giro-.3)/(2*Math.PI))*2*Math.PI;
+      const frente = FRENTE + Math.round((giro-FRENTE)/(2*Math.PI))*2*Math.PI;
       impulso = 0;
       if (calmo.matches) giro = frente; else alvo = frente;
       desenhar(); acordar();
@@ -167,6 +198,7 @@
   new IntersectionObserver(([e]) => {
     visivel = e.isIntersecting;
     if (visivel && !comecou) { comecou = true; iniciar().catch(x => { locais = null; palco.classList.remove('viva'); palco.classList.add('parada'); if (x && x.message) console.warn('Rocha 3D:',x.message); }); }
+    if (calmo.matches && !locais) giro = FRENTE;
     antes = performance.now(); acordar();
   },{rootMargin:'200px 0px'}).observe(palco);
 })();
