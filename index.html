@@ -172,6 +172,26 @@
     .edicoes,.unidades{grid-template-columns:1fr}
     .contato .btn{max-width:none}
   }
+
+  /* Transições leves (só com movimento permitido) */
+  @media (prefers-reduced-motion:no-preference){
+    /* Entrada: as chapas sobem no cavalete, uma após a outra */
+    .slab{animation:subir .9s cubic-bezier(.2,.75,.2,1) backwards;animation-delay:calc(var(--n)*70ms)}
+    @keyframes subir{from{clip-path:inset(100% 0 0 0);transform:translateY(28px)}to{clip-path:inset(0);transform:none}}
+    /* A chapa aberta se aproxima bem devagar */
+    .slab>img{transition:scale 6s ease-out}
+    .slab.open>img{scale:1.05}
+    /* Fotos se revelam uma vez, ao chegar na tela */
+    .js .foto-entra{clip-path:inset(0 0 100% 0);transition:clip-path 1s cubic-bezier(.2,.75,.2,1)}
+    .js .foto-entra.visto{clip-path:inset(0)}
+    .pedra img{transition:scale .8s cubic-bezier(.2,.75,.2,1)}
+    .pedra a:hover img{scale:1.03}
+    dialog[open]{animation:surgir .3s ease-out}
+    dialog[open]::backdrop{animation:surgir .3s ease-out}
+    .wa-pop:not([hidden]){animation:surgir .2s ease-out}
+    .menu.aberto{animation:surgir .2s ease-out}
+    @keyframes surgir{from{opacity:0}}
+  }
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -204,7 +224,7 @@
 
 <section id="materiais" aria-label="Chapas em destaque">
     <ul class="cavalete">
-      <li class="slab open">
+      <li class="slab open" style="--n:0">
         <img src="assets/img/chapa-aurelios.webp" alt="Chapa Aurélios" width="1134" height="729">
         <button class="slab-tab" type="button" aria-expanded="true" aria-controls="chapa-aurelios"><span>Aurélios</span></button>
         <div class="slab-info" id="chapa-aurelios">
@@ -213,7 +233,7 @@
           <a href="assets/img/chapa-aurelios.webp" data-zoom="Aurélios">Ver inteira</a>
         </div>
       </li>
-      <li class="slab">
+      <li class="slab" style="--n:1">
         <img src="assets/img/chapa-madagascar.webp" alt="Chapa Madagascar" width="1134" height="729">
         <button class="slab-tab" type="button" aria-expanded="false" aria-controls="chapa-madagascar"><span>Madagascar</span></button>
         <div class="slab-info" id="chapa-madagascar">
@@ -222,7 +242,7 @@
           <a href="assets/img/chapa-madagascar.webp" data-zoom="Madagascar">Ver inteira</a>
         </div>
       </li>
-      <li class="slab">
+      <li class="slab" style="--n:2">
         <img src="assets/img/chapa-perla-venata.webp" alt="Chapa Perla Venata" width="1134" height="729">
         <button class="slab-tab" type="button" aria-expanded="false" aria-controls="chapa-perla-venata"><span>Perla Venata</span></button>
         <div class="slab-info" id="chapa-perla-venata">
@@ -231,7 +251,7 @@
           <a href="assets/img/chapa-perla-venata.webp" data-zoom="Perla Venata">Ver inteira</a>
         </div>
       </li>
-      <li class="slab">
+      <li class="slab" style="--n:3">
         <img src="assets/img/chapa-preto-via-lactea.webp" alt="Chapa Preto Via Láctea" width="1134" height="729">
         <button class="slab-tab" type="button" aria-expanded="false" aria-controls="chapa-preto-via-lactea"><span>Preto Via Láctea</span></button>
         <div class="slab-info" id="chapa-preto-via-lactea">
@@ -240,7 +260,7 @@
           <a href="assets/img/chapa-preto-via-lactea.webp" data-zoom="Preto Via Láctea">Ver inteira</a>
         </div>
       </li>
-      <li class="slab">
+      <li class="slab" style="--n:4">
         <img src="assets/img/chapa-biancatto.webp" alt="Chapa Biancatto" width="1134" height="729">
         <button class="slab-tab" type="button" aria-expanded="false" aria-controls="chapa-biancatto"><span>Biancatto</span></button>
         <div class="slab-info" id="chapa-biancatto">
@@ -249,7 +269,7 @@
           <a href="assets/img/chapa-biancatto.webp" data-zoom="Biancatto">Ver inteira</a>
         </div>
       </li>
-      <li class="slab">
+      <li class="slab" style="--n:5">
         <img src="assets/img/chapa-preto-sao-gabriel.webp" alt="Chapa Preto São Gabriel" width="1134" height="729">
         <button class="slab-tab" type="button" aria-expanded="false" aria-controls="chapa-preto-sao-gabriel"><span>Preto São Gabriel</span></button>
         <div class="slab-info" id="chapa-preto-sao-gabriel">
@@ -412,6 +432,16 @@
     zoom.showModal();
   }));
   zoom.onclick = e => { if (e.target.tagName !== 'IMG') zoom.close(); };
+
+  // Fotos entram uma única vez; o que já está na tela não espera
+  if ('IntersectionObserver' in window) {
+    const fotos = $$('.pedra a, .empresa .foto, .feira-fotos img');
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); }
+    }), {rootMargin: '0px 0px -8% 0px'});
+    fotos.forEach(f => { f.classList.add('foto-entra'); io.observe(f); });
+    document.documentElement.classList.add('js');
+  }
 
   addEventListener('keydown', e => { if (e.key === 'Escape') { abrirPop(false); abrirMenu(false); } });
 </script>
