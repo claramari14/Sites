@@ -31,9 +31,9 @@
     gl_Position = vec4(vW.x*f/max(uAsp,1.), vW.y*f*min(uAsp,1.), (z-2.)/4.*z*2.-z, z);
   }`;
   const FS = COMUM + `
-  in vec3 vP; in vec3 vW; uniform mat3 uRot; uniform sampler2D uTex; out vec4 cor;
+  in vec3 vP; in vec3 vW; uniform mat3 uRot; uniform sampler2D uTex; uniform float uGanho; out vec4 cor;
   float relevo(vec3 p){ return ruido(p*9.)*.5 + ruido(p*21.)*.27 + ruido(p*47.)*.15 + ruido(p*96.)*.08; }
-  vec3 foto(vec2 u){ vec3 c = texture(uTex,u).rgb; return c*c; }
+  vec3 foto(vec2 u){ vec3 c = texture(uTex,u).rgb; return c*c*uGanho; }
   float caixa(vec3 r, vec3 d, float a, float b){ return smoothstep(a,b,dot(r,d)); }
   void main(){
     int k = -1;
@@ -119,6 +119,12 @@
   function textura(img){
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
     gl.generateMipmap(gl.TEXTURE_2D);
+    // pedras escuras recebem mais luz, para o veio aparecer
+    const m = document.createElement('canvas'); m.width = m.height = 16;
+    const x = m.getContext('2d'); x.drawImage(img,0,0,16,16);
+    const d = x.getImageData(0,0,16,16).data; let soma = 0;
+    for (let i=0;i<d.length;i+=4) soma += (d[i]*.3+d[i+1]*.55+d[i+2]*.15)/255;
+    gl.uniform1f(locais.ganho,Math.max(1,Math.min(3.2,Math.pow(.215/(soma/256),2.2))));
   }
   const carregar = src => new Promise((ok,erro) => { const i = new Image(); i.onload = () => ok(i); i.onerror = erro; i.src = src; });
 
@@ -136,14 +142,19 @@
     gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER,v,gl.STATIC_DRAW);
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,f,gl.STATIC_DRAW);
     const a = gl.getAttribLocation(prog,'aDir'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a,3,gl.FLOAT,false,0,0);
-    locais = { rot: gl.getUniformLocation(prog,'uRot'), asp: gl.getUniformLocation(prog,'uAsp') };
+    locais = { rot: gl.getUniformLocation(prog,'uRot'), asp: gl.getUniformLocation(prog,'uAsp'), ganho: gl.getUniformLocation(prog,'uGanho') };
     gl.uniform4fv(gl.getUniformLocation(prog,'uPl'),new Float32Array(PLANOS));
     gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
     [[gl.TEXTURE_WRAP_S,gl.MIRRORED_REPEAT],[gl.TEXTURE_WRAP_T,gl.MIRRORED_REPEAT],[gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR]].forEach(([p,x]) => gl.texParameteri(gl.TEXTURE_2D,p,x));
     gl.enable(gl.DEPTH_TEST);
-    textura(await carregar(botoes[0].dataset.pedra));
+    // vale a pedra escolhida mesmo se o toque veio antes de o 3D ficar pronto
+    const escolhida = () => botoes.find(b => b.getAttribute('aria-pressed') === 'true') || botoes[0];
+    let b = escolhida(), img = await carregar(b.dataset.pedra);
+    while (b !== escolhida()) { b = escolhida(); img = await carregar(b.dataset.pedra); }
+    textura(img);
     palco.classList.add('viva');
     desenhar(); acordar();
+    botoes.forEach(o => carregar(o.dataset.pedra).catch(() => {})); // deixa as outras prontas
   }
 
   function desenhar(){
@@ -183,9 +194,13 @@
 
   botoes.forEach(b => b.addEventListener('click',async () => {
     botoes.forEach(o => o.setAttribute('aria-pressed',o === b));
+    // sem 3D neste aparelho: mostra a foto da chapa escolhida
+    if (palco.classList.contains('parada')) { palco.querySelector('img').src = b.dataset.pedra; return; }
     if (!palco.classList.contains('viva')) return;
     try { 
-      textura(await carregar(b.dataset.pedra));
+      const img = await carregar(b.dataset.pedra);
+      if (b.getAttribute('aria-pressed') !== 'true') return; // já escolheram outra
+      textura(img);
       // vira o corte polido para a frente
       const frente = FRENTE + Math.round((giro-FRENTE)/(2*Math.PI))*2*Math.PI;
       impulso = 0;
