@@ -16,7 +16,7 @@
     --calha:clamp(20px,4vw,56px); --secao:clamp(80px,10vw,144px);
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;scroll-padding-top:88px}
+  html{scroll-behavior:smooth;scroll-padding-top:78px}
   body{font-family:"Archivo",system-ui,sans-serif;font-size:1.0625rem;line-height:1.6;color:var(--tinta);background:var(--polido);-webkit-font-smoothing:antialiased}
   img{display:block;max-width:100%;height:auto}
   a{color:inherit}
@@ -37,7 +37,15 @@
 
   .topo{position:sticky;top:0;z-index:50;background:var(--polido)}
   .topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:32px;height:80px}
-  .logo img{height:50px;width:auto}
+  .topo{transition:background .35s,color .35s}
+  .logo{position:relative;display:block}
+  .logo img{height:50px;width:auto;transition:opacity .35s}
+  .logo .clara{position:absolute;inset:0;opacity:0}
+  .topo.escuro{background:#06070b;color:#fff}
+  .topo.escuro .clara{opacity:1}
+  .topo.escuro .clara+img{opacity:0}
+  .topo.escuro :focus-visible{outline-color:#fff}
+  .topo.escuro .menu a:not(.btn):hover{color:var(--aurelios)}
   .menu{display:flex;align-items:center;gap:clamp(20px,2.6vw,40px)}
   .menu a{text-decoration:none;font-weight:500;padding:8px 0}
   .menu a:not(.btn):hover{color:var(--cobalto)}
@@ -45,9 +53,16 @@
   .burger{display:none;width:48px;height:48px;border:0;background:none;margin-right:-10px}
   .burger svg{width:28px;height:28px;margin:auto;display:block}
 
-  .abertura{padding:clamp(28px,4.4vh,56px) 0 clamp(28px,4vh,44px)}
-  .abertura .wrap{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:24px clamp(32px,6vw,96px);align-items:end}
-  .abertura .texto{margin-bottom:20px}
+  .abertura{background:#06070b;color:#fff;overflow:hidden}
+  .abertura :focus-visible{outline-color:#fff}
+  .abertura .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);grid-template-rows:1fr auto auto 1fr;column-gap:clamp(24px,3vw,48px);min-height:clamp(600px,calc(100svh - 80px),880px);padding-bottom:32px}
+  .abertura h1{grid-area:2/1;font-size:clamp(2rem,3.75vw,3.6rem)}
+  .abertura .fala-capa{grid-area:3/1;margin-top:24px}
+  .abertura .texto{color:#c3cad8;max-width:44ch;margin-bottom:28px}
+  .vitrine{grid-area:1/2/-1/3;display:flex;flex-direction:column;min-height:0}
+  .vitrine .palco{flex:1;min-height:380px}
+  .vitrine p{text-align:center;color:#c3cad8;margin-bottom:12px}
+  .destaque{padding-top:clamp(64px,7vw,104px);padding-bottom:clamp(28px,3vw,40px)}
 
   /* Cavalete de chapas */
   .cavalete{display:flex;gap:6px;height:clamp(400px,58vh,640px);padding-inline:var(--calha);max-width:1440px;margin-inline:auto}
@@ -61,7 +76,7 @@
   .slab.open .slab-tab{visibility:hidden}
   .slab-info{position:absolute;left:0;bottom:0;background:var(--polido);padding:18px 28px 4px 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 24px;white-space:nowrap;visibility:hidden;opacity:0}
   .slab.open .slab-info{visibility:visible;opacity:1;transition:opacity .3s .4s}
-  .slab-info h2{font-size:1.5rem;line-height:1.2;letter-spacing:-.015em}
+  .slab-info h3{font-size:1.5rem;line-height:1.2;letter-spacing:-.015em}
   .slab-info a{font-weight:600;font-size:1rem;text-underline-offset:4px;text-decoration-thickness:2px;text-decoration-color:var(--cobalto);padding:6px 0}
   .slab-info a:hover{color:var(--cobalto)}
 
@@ -70,19 +85,15 @@
   .estoque p{font-size:clamp(1.15rem,1.7vw,1.45rem);line-height:1.45;max-width:46ch;text-wrap:pretty}
 
   /* Rocha em 3D */
-  .origem{background:#06070b;color:#fff;overflow:hidden}
-  .origem :focus-visible{outline-color:#fff}
-  .origem .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:0 clamp(24px,4vw,64px);align-items:center}
-  .origem .texto{color:#c3cad8;margin-top:20px}
-  .palco{position:relative;height:clamp(440px,52vw,720px)}
+  .palco{position:relative}
   .palco canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:grab;touch-action:pan-y;transition:opacity .8s}
   .palco canvas:active{cursor:grabbing}
   .palco.viva canvas{opacity:1}
-  .palco img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0}
-  .palco.parada img{opacity:1}
+  .palco img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .8s}
+  .palco.viva img{opacity:0}
   .palco.parada canvas{display:none}
-  .pedras{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
-  .pedras button{min-height:44px;padding:8px 16px;border:1px solid #5d6780;background:none;font-weight:500}
+  .pedras{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .pedras button{min-height:44px;padding:8px 14px;white-space:nowrap;border:1px solid #5d6780;background:none;font-weight:500}
   .pedras button:hover{border-color:#fff}
   .pedras button[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--tinta)}
 
@@ -164,9 +175,11 @@
     .menu.aberto{display:flex}
     .menu a:not(.btn){display:block;padding:14px 0;font-size:1.15rem;border-bottom:1px solid var(--linha)}
     .menu .btn{display:flex;min-height:52px;margin-top:20px}
-    .abertura .wrap{grid-template-columns:1fr}
-    .origem .wrap{grid-template-columns:1fr;padding-top:72px;padding-bottom:40px}
-    .palco{height:min(100vw,560px)}
+    .topo.escuro .menu{background:#06070b;border-color:#2b3242}
+    .topo.escuro .menu a:not(.btn){border-color:#2b3242}
+    .abertura .wrap{display:flex;flex-direction:column;min-height:0;padding-top:20px;padding-bottom:48px}
+    .vitrine .palco{flex:none;min-height:0;height:min(82vw,460px)}
+    .abertura .fala-capa{margin-top:32px}
     .pedra{grid-template-columns:1fr 1fr;grid-auto-flow:dense}
     .pedra .fala{grid-column:1/-1;grid-row:auto;padding:0 0 12px}
     .empresa .wrap{grid-template-columns:1fr}
@@ -178,14 +191,17 @@
   @media (max-width:700px){
     .topo .wrap{height:68px}
     .logo img{height:38px}
-    html{scroll-padding-top:76px}
+    html{scroll-padding-top:66px}
+    .pedras{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin-inline:calc(var(--calha)*-1);padding:3px var(--calha);scrollbar-width:none}
+    .abertura .btn{width:100%}
+    .topo.escuro~.wa-float,.topo.escuro~.wa-pop{visibility:hidden}
     .cavalete{flex-direction:column;height:auto;gap:5px}
     .slab{flex:none;height:56px;transition:height .6s cubic-bezier(.2,.75,.2,1)}
     .slab.open{height:340px}
     .slab>img{width:100%;height:340px;top:50%;transform:translate(-50%,-50%)}
     .slab-tab span{left:0;bottom:50%;transform:translateY(50%);writing-mode:horizontal-tb;padding:8px 14px 8px 12px}
     .slab-info{right:0;padding:14px 0 6px}
-    .slab-info h2{flex-basis:100%}
+    .slab-info h3{flex-basis:100%}
     .feira-fotos{grid-template-columns:1fr 1fr}
     .feira-fotos img:first-child{grid-column:1/-1}
     .edicoes,.unidades{grid-template-columns:1fr}
@@ -196,6 +212,7 @@
   @media (prefers-reduced-motion:no-preference){
     /* Entrada: as chapas sobem no cavalete, uma após a outra */
     .slab{animation:subir .9s cubic-bezier(.2,.75,.2,1) backwards;animation-delay:calc(var(--n)*70ms)}
+    .js .cavalete:not(.visto) .slab{animation-play-state:paused}
     @keyframes subir{from{clip-path:inset(100% 0 0 0);transform:translateY(28px)}to{clip-path:inset(0);transform:none}}
     /* A chapa aberta se aproxima bem devagar */
     .slab>img{transition:scale 6s ease-out}
@@ -216,9 +233,9 @@
 </head>
 <body>
 
-<header class="topo" id="top">
+<header class="topo escuro" id="top">
   <div class="wrap">
-    <a href="#top" class="logo" aria-label="Sougran, início"><img src="assets/img/logo-escuro.png" alt="Sougran Mármores e Granitos" width="600" height="223"></a>
+    <a href="#top" class="logo" aria-label="Sougran, início"><img class="clara" src="assets/img/logo-branco.png" alt="" width="600" height="223"><img src="assets/img/logo-escuro.png" alt="Sougran Mármores e Granitos" width="600" height="223"></a>
     <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
     <nav class="menu" id="menu" aria-label="Principal">
       <a href="#materiais">Materiais</a>
@@ -234,20 +251,29 @@
 <section class="abertura">
   <div class="wrap">
     <h1>Chapas de mármore, granito e quartzito à pronta entrega</h1>
-    <div>
+    <div class="vitrine">
+      <div class="palco" id="rocha">
+        <img src="assets/img/rocha.webp" alt="" width="1200" height="1000" fetchpriority="high">
+        <canvas role="img" aria-label="Rocha girando, bruta por fora e polida nos cortes"></canvas>
+      </div>
+      <p>Escolha a pedra e arraste para girar</p>
+      <div class="pedras" role="group" aria-label="Pedra em exibição"><button type="button" data-pedra="assets/img/chapa-aurelios.webp" aria-pressed="true">Aurélios</button><button type="button" data-pedra="assets/img/chapa-madagascar.webp" aria-pressed="false">Madagascar</button><button type="button" data-pedra="assets/img/chapa-perla-venata.webp" aria-pressed="false">Perla Venata</button><button type="button" data-pedra="assets/img/chapa-preto-via-lactea.webp" aria-pressed="false">Preto Via Láctea</button><button type="button" data-pedra="assets/img/chapa-biancatto.webp" aria-pressed="false">Biancatto</button><button type="button" data-pedra="assets/img/chapa-preto-sao-gabriel.webp" aria-pressed="false">Preto São Gabriel</button></div>
+    </div>
+    <div class="fala-capa">
       <p class="texto">Materiais nacionais e importados para marmorarias, arquitetos e construtoras, com estoque reabastecido todo dia.</p>
       <a class="btn" href="https://wa.me/5519996885272?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Sougran%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.2 0-5.4 4.4-9.8 9.8-9.8 2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2C18.1 1.3 15.2.1 12 .1 5.5.1.2 5.4.2 11.9c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.7c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.4-8.3z"/></svg>Solicitar orçamento</a>
     </div>
   </div>
 </section>
 
-<section id="materiais" aria-label="Chapas em destaque">
+<section id="materiais">
+  <div class="wrap destaque"><h2 class="titulo">Chapas em destaque</h2></div>
     <ul class="cavalete">
       <li class="slab open" style="--n:0">
         <img src="assets/img/chapa-aurelios.webp" alt="Chapa Aurélios" width="1134" height="729">
         <button class="slab-tab" type="button" aria-expanded="true" aria-controls="chapa-aurelios"><span>Aurélios</span></button>
         <div class="slab-info" id="chapa-aurelios">
-          <h2>Aurélios</h2>
+          <h3>Aurélios</h3>
           <a href="https://wa.me/5519996885272?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Sougran%20e%20gostaria%20de%20consultar%20a%20chapa%20Aur%C3%A9lios." target="_blank" rel="noopener">Consultar esta chapa</a>
           <a href="assets/img/chapa-aurelios.webp" data-zoom="Aurélios">Ver inteira</a>
         </div>
@@ -256,7 +282,7 @@
         <img src="assets/img/chapa-madagascar.webp" alt="Chapa Madagascar" width="1134" height="729">
         <button class="slab-tab" type="button" aria-expanded="false" aria-controls="chapa-madagascar"><span>Madagascar</span></button>
         <div class="slab-info" id="chapa-madagascar">
-          <h2>Madagascar</h2>
+          <h3>Madagascar</h3>
           <a href="https://wa.me/5519996885272?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Sougran%20e%20gostaria%20de%20consultar%20a%20chapa%20Madagascar." target="_blank" rel="noopener">Consultar esta chapa</a>
           <a href="assets/img/chapa-madagascar.webp" data-zoom="Madagascar">Ver inteira</a>
         </div>
@@ -265,7 +291,7 @@
         <img src="assets/img/chapa-perla-venata.webp" alt="Chapa Perla Venata" width="1134" height="729">
         <button class="slab-tab" type="button" aria-expanded="false" aria-controls="chapa-perla-venata"><span>Perla Venata</span></button>
         <div class="slab-info" id="chapa-perla-venata">
-          <h2>Perla Venata</h2>
+          <h3>Perla Venata</h3>
           <a href="https://wa.me/5519996885272?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Sougran%20e%20gostaria%20de%20consultar%20a%20chapa%20Perla%20Venata." target="_blank" rel="noopener">Consultar esta chapa</a>
           <a href="assets/img/chapa-perla-venata.webp" data-zoom="Perla Venata">Ver inteira</a>
         </div>
@@ -274,7 +300,7 @@
         <img src="assets/img/chapa-preto-via-lactea.webp" alt="Chapa Preto Via Láctea" width="1134" height="729">
         <button class="slab-tab" type="button" aria-expanded="false" aria-controls="chapa-preto-via-lactea"><span>Preto Via Láctea</span></button>
         <div class="slab-info" id="chapa-preto-via-lactea">
-          <h2>Preto Via Láctea</h2>
+          <h3>Preto Via Láctea</h3>
           <a href="https://wa.me/5519996885272?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Sougran%20e%20gostaria%20de%20consultar%20a%20chapa%20Preto%20Via%20L%C3%A1ctea." target="_blank" rel="noopener">Consultar esta chapa</a>
           <a href="assets/img/chapa-preto-via-lactea.webp" data-zoom="Preto Via Láctea">Ver inteira</a>
         </div>
@@ -283,7 +309,7 @@
         <img src="assets/img/chapa-biancatto.webp" alt="Chapa Biancatto" width="1134" height="729">
         <button class="slab-tab" type="button" aria-expanded="false" aria-controls="chapa-biancatto"><span>Biancatto</span></button>
         <div class="slab-info" id="chapa-biancatto">
-          <h2>Biancatto</h2>
+          <h3>Biancatto</h3>
           <a href="https://wa.me/5519996885272?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Sougran%20e%20gostaria%20de%20consultar%20a%20chapa%20Biancatto." target="_blank" rel="noopener">Consultar esta chapa</a>
           <a href="assets/img/chapa-biancatto.webp" data-zoom="Biancatto">Ver inteira</a>
         </div>
@@ -292,7 +318,7 @@
         <img src="assets/img/chapa-preto-sao-gabriel.webp" alt="Chapa Preto São Gabriel" width="1134" height="729">
         <button class="slab-tab" type="button" aria-expanded="false" aria-controls="chapa-preto-sao-gabriel"><span>Preto São Gabriel</span></button>
         <div class="slab-info" id="chapa-preto-sao-gabriel">
-          <h2>Preto São Gabriel</h2>
+          <h3>Preto São Gabriel</h3>
           <a href="https://wa.me/5519996885272?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Sougran%20e%20gostaria%20de%20consultar%20a%20chapa%20Preto%20S%C3%A3o%20Gabriel." target="_blank" rel="noopener">Consultar esta chapa</a>
           <a href="assets/img/chapa-preto-sao-gabriel.webp" data-zoom="Preto São Gabriel">Ver inteira</a>
         </div>
@@ -302,20 +328,6 @@
     <div class="wrap">
       <p>Trabalhamos com mármores, granitos, quartzitos, quartzos, dolomíticos e industrializados. Não encontrou o que procura? Nosso estoque muda todos os dias.</p>
       <a class="link" href="https://wa.me/5519996885272?text=Ol%C3%A1%2C%20gostaria%20de%20consultar%20os%20materiais%20dispon%C3%ADveis." target="_blank" rel="noopener">Consultar estoque completo</a>
-    </div>
-  </div>
-</section>
-
-<section class="origem" aria-label="Da rocha à chapa">
-  <div class="wrap">
-    <div>
-      <h2 class="titulo">O corte revela o desenho da pedra</h2>
-      <p class="texto">Por fora, rocha bruta. Por dentro, veios que não se repetem. Escolha um material e arraste a rocha para girar.</p>
-      <div class="pedras" role="group" aria-label="Material da rocha"><button type="button" data-pedra="assets/img/chapa-aurelios.webp" aria-pressed="true">Aurélios</button><button type="button" data-pedra="assets/img/chapa-madagascar.webp" aria-pressed="false">Madagascar</button><button type="button" data-pedra="assets/img/chapa-perla-venata.webp" aria-pressed="false">Perla Venata</button><button type="button" data-pedra="assets/img/chapa-preto-via-lactea.webp" aria-pressed="false">Preto Via Láctea</button><button type="button" data-pedra="assets/img/chapa-biancatto.webp" aria-pressed="false">Biancatto</button><button type="button" data-pedra="assets/img/chapa-preto-sao-gabriel.webp" aria-pressed="false">Preto São Gabriel</button></div>
-    </div>
-    <div class="palco" id="rocha">
-      <img src="assets/img/rocha.webp" alt="" width="1200" height="1000" loading="lazy">
-      <canvas role="img" aria-label="Rocha girando, bruta por fora e polida nos cortes"></canvas>
     </div>
   </div>
 </section>
@@ -473,7 +485,10 @@
       if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); }
     }), {rootMargin: '0px 0px -8% 0px'});
     fotos.forEach(f => { f.classList.add('foto-entra'); io.observe(f); });
+    io.observe($('.cavalete'));
     document.documentElement.classList.add('js');
+    // Cabeçalho escuro enquanto a capa está na tela
+    new IntersectionObserver(([e]) => $('#top').classList.toggle('escuro', e.isIntersecting), {rootMargin: '-90px 0px 0px 0px'}).observe($('.abertura'));
   }
 
   addEventListener('keydown', e => { if (e.key === 'Escape') { abrirPop(false); abrirMenu(false); } });

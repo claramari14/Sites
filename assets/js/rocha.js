@@ -113,8 +113,8 @@
 
   const EIXO = -.3, FRENTE = .62;
   // Devagar quando um corte está na luz, um pouco mais rápido na parte bruta
-  const ritmo = () => .13 + .25*Math.pow((1-Math.cos(giro-.3))/2,1.5);
-  let gl, locais, total, giro = .05, alvo = null, inclina = .16, impulso = 0, visivel = false, quadro = 0, antes = 0, arrasta = null;
+  const ritmo = () => .07 + .31*Math.pow((1-Math.cos(giro-.45))/2,1.2);
+  let gl, locais, total, giro = .62, alvo = null, inclina = .16, impulso = 0, visivel = false, quadro = 0, antes = 0, arrasta = null;
 
   function textura(img){
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
